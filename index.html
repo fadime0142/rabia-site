@@ -2,16 +2,42 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>14 Şubat Sürprizi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Sürprizim Var ❤️</title>
     <style>
-        body { background: #ffebee; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: Arial; }
-        .zarf { width: 200px; height: 150px; background: #d32f2f; color: white; display: flex; justify-content: center; align-items: center; cursor: pointer; border-radius: 5px; transition: 0.3s; }
-        .zarf:hover { transform: scale(1.1); background: #b71c1c; }
+        body { background-color: #fff0f3; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Arial', sans-serif; overflow: hidden; }
+        .container { text-align: center; cursor: pointer; }
+        .heart { font-size: 100px; color: #ff4d6d; animation: beat 0.8s infinite alternate; }
+        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.2); } }
+        .message { margin-top: 20px; color: #ff4d6d; font-size: 24px; font-weight: bold; opacity: 0; transition: 1s; }
+        .revealed .message { opacity: 1; }
+        /* Yağmur gibi yağan kalpler için */
+        .heart-rain { position: absolute; top: -10%; color: #ff4d6d; animation: fall 3s linear infinite; }
+        @keyframes fall { to { top: 110%; } }
     </style>
 </head>
 <body>
-    <div class="zarf" onclick="alert('Seni çok seviyorum! ❤️')">
-        Tıkla ve Aç 💌
+    <div class="container" onclick="reveal()">
+        <div class="heart">❤️</div>
+        <div class="message">
+            Seni çok seviyorum! <br> 
+            İyi ki varsın sevgilim... 🥰
+        </div>
     </div>
+
+    <script>
+        function reveal() {
+            document.body.classList.add('revealed');
+            for(let i=0; i<30; i++) { createHeart(); }
+        }
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('heart-rain');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
 </body>
 </html>
