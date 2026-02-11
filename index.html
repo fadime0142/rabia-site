@@ -3,40 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sana Bir Sürprizim Var ❤️</title>
+    <title>Sonsuza Dek Biz ❤️</title>
     <style>
-        body { background-color: #fff0f3; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Arial', sans-serif; overflow: hidden; }
-        .container { text-align: center; cursor: pointer; }
-        .heart { font-size: 100px; color: #ff4d6d; animation: beat 0.8s infinite alternate; }
-        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.2); } }
-        .message { margin-top: 20px; color: #ff4d6d; font-size: 24px; font-weight: bold; opacity: 0; transition: 1s; }
-        .revealed .message { opacity: 1; }
-        /* Yağmur gibi yağan kalpler için */
-        .heart-rain { position: absolute; top: -10%; color: #ff4d6d; animation: fall 3s linear infinite; }
-        @keyframes fall { to { top: 110%; } }
+        :root {
+            --neon-pink: #ff007f;
+            --neon-blue: #00f3ff;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: #0a0a0a;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Arka Plan Kalp Yağmuru */
+        #heart-rain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: var(--neon-pink);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Hologram Yazı Efekti */
+        .hologram-text {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-blue);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.8; }
+            to { opacity: 1; text-shadow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-pink); }
+        }
+
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+        }
+
+        /* Kalp Şeklinde Fotolar */
+        .heart-photo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            transform: scale(4.5); /* Path ölçeği için */
+            margin: 20px;
+            transition: 0.3s;
+        }
+
+        .photo-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Test Şıkları */
+        .quiz-option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--neon-blue);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .correct { background: #2ecc71 !important; }
+        .wrong { background: #e74c3c !important; }
+
+        /* Mektup Animasyonu */
+        .envelope {
+            background: #d44d44;
+            width: 100%;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #mektup-icerik {
+            display: none;
+            background: white;
+            color: black;
+            padding: 20px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
-    <div class="container" onclick="reveal()">
-        <div class="heart">❤️</div>
-        <div class="message">
-            Seni çok seviyorum! <br> 
-            İyi ki varsın sevgilim... 🥰
+
+    <div id="heart-rain"></div>
+
+    <h1 class="hologram-text" style="margin-top:50px;">Sonsuz Aşkımız</h1>
+
+    <div class="section" onclick="baslat()">
+        <div id="main-heart" style="font-size: 80px; cursor: pointer;">❤️</div>
+        <h2 id="welcome-msg" class="hologram-text" style="font-size: 1.5rem;">Tıkla Sevgilim...</h2>
+    </div>
+
+    <div class="section">
+        <h3>Aşkımızın Kronometresi</h3>
+        <div id="timer" style="font-size: 1.2rem; color: var(--neon-blue); font-weight: bold;"></div>
+    </div>
+
+    <div class="section">
+        <h3>Bizim Şarkımız 🎵</h3>
+        <p>Cengiz Kurtoğlu - Saklı Düşler</p>
+        <button onclick="playMusic()" style="background: var(--neon-pink); border:none; padding:10px 20px; color:white; border-radius:20px; cursor:pointer;">
+            Sana bir notum var, duymak için tıkla... ❤️
+        </button>
+        <audio id="myAudio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio> 
+        </div>
+
+    <div class="section">
+        <div class="envelope" onclick="mektupAc()">
+            📩 Sevgilime Mektup (Açmak için Tıkla)
+        </div>
+        <div id="mektup-icerik">
+            14 Şubat Sevgililer Günü, sana olan sevgimi anlatmak için bir bahane sadece; çünkü ben seni her gün, her an aynı heyecanla seviyorum. Birlikte güldüğümüz anlar, sessizce yan yana durduğumuz dakikalar bile benim için en değerli anılara dönüşüyor. İyi ki kalbimi sana açmışım, iyi ki yolumu seninle birleştirmişim. Bugün ve her gün, seni sevmek en güzel alışkanlığım.
         </div>
     </div>
 
+    <div class="section" id="quiz-section">
+        <h3>Beni Ne Kadar Tanıyorsun? 🧐</h3>
+        <div id="q1">
+            <p>1. En sevdiğim film serisi?</p>
+            <div class="quiz-option" onclick="check(this, false, 'q1')">Harry Potter</div>
+            <div class="quiz-option" onclick="check(this, true, 'q1')">Marvel</div>
+            <div class="quiz-option" onclick="check(this, false, 'q1')">Yüzüklerin Efendisi</div>
+        </div>
+        <div id="q2" style="display:none;">
+            <p>2. İlk date de ne içtim?</p>
+            <div class="quiz-option" onclick="check(this, false, 'q2')">Caramel Frappe</div>
+            <div class="quiz-option" onclick="check(this, true, 'q2')">Caramel Frappuccino (Kahve bazlı)</div>
+            <div class="quiz-option" onclick="check(this, false, 'q2')">Caramel Macchiato</div>
+        </div>
+        <div id="q3" style="display:none;">
+            <p>3. Sinemaya gittiğimiz filmin adı?</p>
+            <div class="quiz-option" onclick="check(this, false, 'q3')">Zootropolis</div>
+            <div class="quiz-option" onclick="check(this, true, 'q3')">Sana bakmaktan filmi unuttum <3</div>
+        </div>
+        <div id="quiz-result" class="hologram-text" style="font-size: 1.2rem; margin-top:20px;"></div>
+    </div>
+
+    <div class="section">
+        <h3>SENİNLE OLAN HER ANIM ÇOK ÖZEL</h3>
+        <div class="photo-container">
+            <img src="foto1.jpg" class="heart-photo" onerror="this.src='https://via.placeholder.com/150/ff007f/ffffff?text=Resim1'">
+            <img src="foto2.jpg" class="heart-photo" onerror="this.src='https://via.placeholder.com/150/00f3ff/ffffff?text=Resim2'">
+            <img src="foto3.jpg" class="heart-photo" onerror="this.src='https://via.placeholder.com/150/ff007f/ffffff?text=Resim3'">
+        </div>
+    </div>
+
+    <h1 class="hologram-text" style="margin-bottom: 50px;">SEVGİLİLER GÜNÜN KUTLU OLSUN SEVGİLİM ❤️</h1>
+
     <script>
-        function reveal() {
-            document.body.classList.add('revealed');
-            for(let i=0; i<30; i++) { createHeart(); }
-        }
+        // Kalp Yağmuru
         function createHeart() {
             const heart = document.createElement('div');
             heart.innerHTML = '❤️';
-            heart.classList.add('heart-rain');
+            heart.classList.add('heart-particle');
             heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
-            document.body.appendChild(heart);
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.getElementById('heart-rain').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // Sayaç
+        const baslangic = new Date("2025-10-12T00:00:00").getTime();
+        setInterval(() => {
+            const simdi = new Date().getTime();
+            const fark = simdi - baslangic;
+            const gun = Math.floor(fark / (1000 * 60 * 60 * 24));
+            const saat = Math.floor((fark % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const dak = Math.floor((fark % (1000 * 60 * 60)) / (1000 * 60));
+            const san = Math.floor((fark % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = `${gun} Gün, ${saat} Saat, ${dak} Dakika, ${san} Saniye`;
+        }, 1000);
+
+        function baslat() {
+            document.getElementById('welcome-msg').innerHTML = "İyi ki varsın, seni çok seviyorum sevgilim! ❤️";
+        }
+
+        function playMusic() {
+            document.getElementById('myAudio').play();
+        }
+
+        function mektupAc() {
+            const icerik = document.getElementById('mektup-icerik');
+            icerik.style.display = icerik.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Test Mantığı
+        let score = 0;
+        function check(el, isCorrect, currentQ) {
+            if(isCorrect) {
+                el.classList.add('correct');
+                score++;
+            } else {
+                el.classList.add('wrong');
+            }
+            
+            setTimeout(() => {
+                document.getElementById(currentQ).style.display = 'none';
+                if(currentQ === 'q1') document.getElementById('q2').style.display = 'block';
+                else if(currentQ === 'q2') document.getElementById('q3').style.display = 'block';
+                else finishQuiz();
+            }, 1000);
+        }
+
+        function finishQuiz() {
+            const res = document.getElementById('quiz-result');
+            if(score === 3) res.innerHTML = "Beni çok iyi tanıyorsun sevgilim, sana bir kez daha aşık oldum! 😍";
+            else res.innerHTML = "Bana trip hakkı doğdu! Ama olsun, seni her halinle seviyorum 😜";
         }
     </script>
 </body>
